@@ -1,0 +1,71 @@
+// ─── Palette ───────────────────────────────────────────────────
+$color-bg:        #0d0d0d;
+$color-surface:   #141414;
+$color-surface-2: #1e1e1e;
+$color-border:    #2a2a2a;
+$color-text:      #f0ede8;
+$color-muted:     #7a7572;
+$color-accent:    #c8a97e;   // warm gold — the signature
+$color-accent-dim:#9e8060;
+$color-error:     #e05555;
+$color-low:       #d4a843;
+$color-success:   #5cb87a;
+$color-white:     #ffffff;
+
+// ─── Typography ────────────────────────────────────────────────
+$font-display: 'Playfair Display', Georgia, serif;
+$font-body:    'Inter', system-ui, sans-serif;
+$font-mono:    'JetBrains Mono', monospace;
+
+$scale-xs:   0.75rem;
+$scale-sm:   0.875rem;
+$scale-base: 1rem;
+$scale-md:   1.125rem;
+$scale-lg:   1.375rem;
+$scale-xl:   1.75rem;
+$scale-2xl:  2.25rem;
+$scale-3xl:  3rem;
+$scale-4xl:  4rem;
+
+// ─── Spacing ───────────────────────────────────────────────────
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;
+$space-20: 5rem;
+
+// ─── Layout ────────────────────────────────────────────────────
+$radius-sm:  4px;
+$radius-md:  8px;
+$radius-lg:  12px;
+$radius-full: 9999px;
+$nav-height: 64px;
+$max-width:  1280px;
+
+// ─── Transitions ───────────────────────────────────────────────
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in:  cubic-bezier(0.4, 0, 1, 1);
+$duration-fast:   150ms;
+$duration-normal: 250ms;
+$duration-slow:   400ms;
+
+// ─── Breakpoints ───────────────────────────────────────────────
+$bp-mobile: 767px;
+
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-mobile + 1px}) {
+    @content;
+  }
+}

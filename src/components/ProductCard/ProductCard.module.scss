@@ -1,0 +1,204 @@
+@use '../../styles/variables' as *;
+
+.card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color $duration-normal $ease-out, transform $duration-normal $ease-out;
+
+  &:hover {
+    border-color: $color-accent-dim;
+    transform: translateY(-4px);
+
+    .image {
+      transform: scale(1.05);
+    }
+
+    .overlay {
+      opacity: 1;
+    }
+  }
+}
+
+.imageLink {
+  position: relative;
+  display: block;
+}
+
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: $space-6;
+  transition: transform $duration-slow $ease-out;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(#000, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity $duration-normal $ease-out;
+}
+
+.viewLabel {
+  font-size: $scale-sm;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: $space-2 $space-5;
+  border: 1px solid rgba(#fff, 0.5);
+  border-radius: $radius-full;
+}
+
+.badge {
+  position: absolute;
+  top: $space-3;
+  left: $space-3;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px $space-2;
+  border-radius: $radius-sm;
+}
+
+.tagNew {
+  background: $color-accent;
+  color: $color-bg;
+}
+
+.tagSale {
+  background: $color-error;
+  color: #fff;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-4 $space-5 $space-5;
+  flex: 1;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.category {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-muted;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $scale-xs;
+  font-weight: 500;
+  color: $color-accent;
+}
+
+.name {
+  font-size: $scale-sm;
+  font-weight: 500;
+  line-height: 1.45;
+  color: $color-text;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color $duration-fast;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.price {
+  font-size: $scale-md;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.originalPrice {
+  font-size: $scale-sm;
+  color: $color-muted;
+  text-decoration: line-through;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  width: 100%;
+  padding: $space-3 $space-4;
+  margin-top: auto;
+  background: $color-surface-2;
+  color: $color-text;
+  font-size: $scale-sm;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  transition: background $duration-normal, border-color $duration-normal, color $duration-normal, transform $duration-fast;
+
+  &:hover:not(:disabled) {
+    background: $color-accent;
+    border-color: $color-accent;
+    color: $color-bg;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &.addBtnAdded {
+    background: $color-success;
+    border-color: $color-success;
+    color: #fff;
+  }
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba($color-text, 0.3);
+  border-top-color: $color-text;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

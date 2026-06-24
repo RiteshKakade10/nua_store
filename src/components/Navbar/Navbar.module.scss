@@ -1,0 +1,131 @@
+@use '../../styles/variables' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: $nav-height;
+  background: rgba($color-bg, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: $max-width;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 $space-8;
+
+  @include mobile {
+    padding: 0 $space-4;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  text-decoration: none;
+}
+
+.logoMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: $color-accent;
+  color: $color-bg;
+  font-family: $font-display;
+  font-size: $scale-lg;
+  font-weight: 700;
+  border-radius: $radius-sm;
+}
+
+.logoText {
+  font-family: $font-display;
+  font-size: $scale-xl;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: $color-text;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.navLink {
+  font-size: $scale-sm;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-muted;
+  transition: color $duration-normal $ease-out;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.cartBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: $color-text;
+  border-radius: $radius-md;
+  transition: color $duration-normal $ease-out, background $duration-normal $ease-out;
+
+  &:hover {
+    color: $color-accent;
+    background: $color-surface;
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 $space-1;
+  background: $color-accent;
+  color: $color-bg;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: $radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  animation: badgePop $duration-normal $ease-out;
+}
+
+@keyframes badgePop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
